@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<p class="text-muted">Created: {{ task.created_at|date:"M d, Y H:i" }}</p>
+<p>{{ task.description|linebreaks }}</p>
+<p>Status: {% if task.completed %}<strong class="text-success">Completed</strong>{% else %}<strong class="text-warning">Open</strong>{% endif %}</p>
+
+<a class="btn btn-primary" href="{% url 'edit_task' task.pk %}">Edit</a>
+<form method="post" action="{% url 'delete_task' task.pk %}" style="display:inline;">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Delete</button>
+</form>
+<a class="btn btn-secondary" href="{% url 'task_list' %}">Back to list</a>
+{% endblock %}

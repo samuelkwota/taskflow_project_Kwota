@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">Welcome to TaskFlow (Kwota)</h1>
+  <p class="lead">A simple task management app built with Django.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'task_list' %}">View My Tasks</a>
+  {% else %}
+    <a class="btn btn-primary" href="{% url 'register' %}">Get Started</a>
+  {% endif %}
+</div>
+{% endblock %}

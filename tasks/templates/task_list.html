@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Tasks</h2>
+<a class="btn btn-success mb-3" href="{% url 'add_task' %}">Add Task</a>
+{% if tasks %}
+  <div class="list-group">
+    {% for task in tasks %}
+      <a href="{% url 'task_detail' task.pk %}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ task.title }}</h5>
+          <small>{{ task.created_at|date:"M d, Y H:i" }}</small>
+        </div>
+        <p class="mb-1">{{ task.description|truncatechars:120 }}</p>
+        <small>Status: {% if task.completed %}<span class="text-success">Completed</span>{% else %}<span class="text-warning">Open</span>{% endif %}</small>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No tasks yet.</p>
+{% endif %}
+{% endblock %}
